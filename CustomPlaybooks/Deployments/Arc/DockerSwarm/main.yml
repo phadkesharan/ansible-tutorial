@@ -1,0 +1,20 @@
+---
+- hosts: localhost
+  tasks:
+    - ansible.builtin.debug:
+        msg: Installing Arc Application on Docker Swarm
+
+- name: Install Docker
+  ansible.builtin.import_playbook: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Docker/install-docker-linux.yml
+
+- name: Create Docker Swarm Cluster
+  ansible.builtin.import_playbook: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Docker/setup-docker-swarm.yml
+
+- name: Configure Nodes
+  ansible.builtin.import_playbook: configure-node.yml
+
+- name: Deploy Docker Swarm Services
+  ansible.builtin.import_playbook: deploy-playbook.yml
+
+- name: Deploy Docker Swarm Visualizer
+  ansible.builtin.import_playbook: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Docker/swarm-visualizer.yml

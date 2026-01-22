@@ -1,0 +1,12 @@
+---
+roles: 
+  - name : geerlingguy.nginx
+
+  - name : geerlingguy.supervisor
+
+  - name : geerlingguy.pip
+
+  - name : geerlingguy.java
+
+collections: 
+  - name: community.general 

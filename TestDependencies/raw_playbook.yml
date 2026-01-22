@@ -1,0 +1,5 @@
+- name: Install Python on managed node
+  hosts: win-test
+  tasks:
+    - name: Install Python using raw module
+      win_shell: dir

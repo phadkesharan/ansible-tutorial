@@ -1,0 +1,15 @@
+- name: Intro to Ansible Playbooks
+  hosts: all
+
+  tasks:
+  - name: Upgrade all apt packages
+    apt:
+      upgrade: no
+    become: yes
+
+  - name: Ping my hosts
+    ansible.builtin.ping:
+
+  - name: Print message
+    ansible.builtin.debug:
+      msg: Hello world

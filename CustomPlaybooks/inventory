@@ -1,0 +1,8 @@
+[worker_nodes]
+node1 ansible_host=172.16.0.73 ansible_user=matrix ansible_become_pass=matrix ansible_ssh_private_key_file=/home/sharanphadke/.ssh/ansible_rsa
+
+[master_nodes]
+localhost ansible_connection=local
+
+[dns_servers]
+dns_server ansible_host=192.168.27.242 ansible_user=jumanajambughoda ansible_become_pass=5252 ansible_ssh_private_key_file=/home/sharanphadke/.ssh/ansible_rsa

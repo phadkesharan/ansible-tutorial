@@ -1,0 +1,5 @@
+- hosts: node1:localhost
+  become: yes
+  roles:
+    - geerlingguy.pip
+    - geerlingguy.supervisor

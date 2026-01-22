@@ -1,0 +1,29 @@
+services:
+  node1:
+    image: chusiang/ansible-managed-node:ubuntu-20.04
+    container_name: ansible_node1
+    networks:
+      - ansible_network
+
+  node2:
+    image: chusiang/ansible-managed-node:ubuntu-20.04
+    container_name: ansible_node2
+    networks:
+      - ansible_network
+
+  node3:
+    image: chusiang/ansible-managed-node:ubuntu-20.04
+    container_name: ansible_node3
+    networks:
+      - ansible_network
+
+  node4:
+    image: chusiang/ansible-managed-node:ubuntu-20.04
+    container_name: ansible_node4
+    networks:
+      - ansible_network
+
+      
+networks:
+  ansible_network:
+    driver: bridge

@@ -1,0 +1,51 @@
+---
+  - name: Install ASP.NET Core 8.0 on Ubuntu 20.04
+    hosts: master_nodes:worker_nodes
+    become: yes
+    vars:
+      microsoft_package_url: "https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb"
+      package_name: "packages-microsoft-prod.deb"
+  
+    tasks:
+      - name: Disable SSL verification for APT
+        lineinfile:
+          path: /etc/apt/apt.conf.d/99verify-peer
+          line: 'Acquire::https::Verify-Peer "false";'
+          create: yes
+          state: present
+
+      - name: Download Microsoft package configuration
+        get_url:
+          url: "{{ microsoft_package_url }}"
+          dest: "/tmp/{{ package_name }}"
+          mode: '0644'
+          validate_certs: false   
+  
+      - name: Install Microsoft package configuration
+        apt:
+          deb: "/tmp/{{ package_name }}"
+          state: present
+  
+      - name: Update apt cache
+        apt:
+          update_cache: yes
+  
+      - name: Install ASP.NET Core 8.0 Runtime
+        apt:
+          name: aspnetcore-runtime-8.0
+          state: present
+  
+      - name: Clean up downloaded package
+        file:
+          path: "/tmp/{{ package_name }}"
+          state: absent
+  
+      - name: Verify installation
+        command: dotnet --info
+        register: dotnet_info
+        changed_when: false
+  
+      - name: Display .NET information
+        debug:
+          var: dotnet_info.stdout_lines
+

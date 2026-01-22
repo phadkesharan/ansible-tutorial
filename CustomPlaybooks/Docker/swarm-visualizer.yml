@@ -1,0 +1,20 @@
+---
+- name: Deploy Docker Visualizer Service
+  hosts: master_nodes
+  become: yes
+  tasks:
+    - name: Ensure Docker service is running
+      systemd:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create viz Docker service
+      shell: |
+        docker service create \
+        --name=viz \
+        --publish=8000:8080/tcp \
+        --constraint=node.role==manager \
+        --mount=type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock \
+        dockersamples/visualizer
+      register: service_creation

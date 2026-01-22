@@ -1,0 +1,4 @@
+2024/10/28 10:32:38 INF MediaMTX v1.9.3
+2024/10/28 10:32:38 INF configuration loaded from /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Prerequistes/mediamtx/mediamtx.yml
+2024/10/28 10:32:38 ERR listen udp :8000: bind: address already in use
+2024/10/28 10:32:38 INF waiting for running hooks

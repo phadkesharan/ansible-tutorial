@@ -1,0 +1,17 @@
+{
+  "node_name": "dns-server",
+  "server": true,
+  "bootstrap": true,
+  "ui_config": {
+    "enabled": true
+  },
+  "datacenter": "matrix",
+  "log_level": "INFO",
+  "bind_addr" : "192.168.27.242",      
+  "client_addr" : "0.0.0.0",      
+  "ports":{
+    "dns": 53
+  },
+
+  "domain": "custom.local"
+}

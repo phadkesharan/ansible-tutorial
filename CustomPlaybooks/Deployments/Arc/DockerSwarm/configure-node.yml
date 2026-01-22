@@ -1,0 +1,10 @@
+---
+- name: Docker Node Configure
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Add labels to nodes
+      command: docker node update --label-add {{ item.label }}={{ item.value }} {{ item.node_id }}
+      loop:
+        - { node_id: "400451-4", label: "type", value: "helper" }
+        - { node_id: "600000-115", label: "type", value: "services" }

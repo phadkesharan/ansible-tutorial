@@ -1,0 +1,26 @@
+---
+- name: Docker Stack Deployment
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Ensure Docker Swarm is initialized
+      shell: docker swarm init || true
+
+    - name: Create Docker overlay network
+      shell: docker network create --driver overlay arc-network
+      register: network_creation_result
+      ignore_errors: yes  # This ensures that if the network already exists, it won't fail
+
+    - name: Debug overlay network creation
+      debug:
+        var: network_creation_result
+
+    - name: Deploy stack for arc-dev
+      shell: docker stack deploy -c Deployments/Arc/DockerSwarm/docker-stack.yml arc-dev
+      args:
+        chdir: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks
+
+    - name: Deploy stack for arc-arc microservices
+      shell: docker stack deploy -c Deployments/Arc/DockerSwarm/docker-stack-microservices.yml arc-arc
+      args:
+        chdir: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks

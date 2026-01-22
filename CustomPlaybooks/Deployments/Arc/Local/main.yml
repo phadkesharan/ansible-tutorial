@@ -1,0 +1,43 @@
+---
+- hosts: localhost
+  tasks:
+    - ansible.builtin.debug:
+        msg: Installing Arc Application
+
+# DNS Server
+- name: Install DNS Server
+  ansible.builtin.import_playbook: Consul/consul-server-install-mac.yml
+
+- name: Configure DNS Server
+  ansible.builtin.import_playbook: Consul/consul-server-configure.yml
+
+- name: Register all Services to DNS Server
+  ansible.builtin.import_playbook: Consul/register-services.yml
+
+- name: Configure Nodes to use DNS Server
+  ansible.builtin.import_playbook: Consul/set-dns-server.yml
+
+# Copy Deployment Artifacts
+- name: Copy Artifacts to nodes
+  ansible.builtin.import_playbook: copy-deployment-artifacts.yml
+
+
+- name: Run Mediamtx
+  ansible.builtin.import_playbook: Prerequistes/run-mediamtx.yml
+
+# Install Service Dependencies
+
+- name: Install Nginx
+  ansible.builtin.import_playbook: install-nginx.yml
+
+- name: Setup Nginx
+  ansible.builtin.import_playbook: setup-nginx.yml
+
+- name: Install Supervisor
+  ansible.builtin.import_playbook: install-supervisor.yml
+
+- name: Setup Supervisor on localhost
+  ansible.builtin.import_playbook: setup-supervisor-localhost.yml
+
+- name: Setup Supervisor on node1
+  ansible.builtin.import_playbook: setup-supervisor-node1.yml

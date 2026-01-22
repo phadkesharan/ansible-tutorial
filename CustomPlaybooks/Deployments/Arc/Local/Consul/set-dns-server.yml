@@ -1,0 +1,34 @@
+---
+- name : Configure DNS Server in linux Remote Host
+  hosts: worker_nodes:master_nodes
+  become: true
+
+  vars:
+    domain_name : "custom.local"
+
+  tasks: 
+    - name: Create folder if it doesn't exist
+      file:
+        path: /etc/systemd/resolved.conf.d/
+        state: directory
+        mode: '0755'
+
+    - name: Copy consul.conf file to the destination
+      copy:
+        src: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Consul/config/consul.conf
+        dest: /etc/systemd/resolved.conf.d/consul.conf
+        mode: '0644'
+
+    - name: Restart systemd-resolved
+      systemd:
+        name: systemd-resolved
+        state: restarted
+
+    - name: Run verification command
+      shell: "resolvectl domain"
+      register: command_output
+
+    - name: Ensure Domain is present
+      debug:
+        msg: "Domain found"
+      failed_when: domain_name not in command_output.stdout

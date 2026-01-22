@@ -1,0 +1,19 @@
+---
+- name : Run mediamtx
+  hosts: localhost
+
+  become: true
+  tasks : 
+    - name: make mediamtx executable
+      shell: "chmod +x /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Prerequistes/mediamtx/mediamtx"
+
+    - name: Run mediamtx command
+      shell: "nohup ./mediamtx ./mediamtx.yml >mediamtx.log 2>&1 &"
+      args:
+        chdir: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Prerequistes/mediamtx
+      register: command_output
+
+    # - name: Verify mediamtx is running
+    #   debug:
+    #     msg: "mediamtx running"
+    #   failed_when: "'MediaMTX' not in command_output.stdout"

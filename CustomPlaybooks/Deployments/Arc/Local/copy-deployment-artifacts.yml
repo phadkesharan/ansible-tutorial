@@ -1,0 +1,34 @@
+---
+- name : Copy Service artifacts on Remote linux Host
+  hosts: node1
+  become: true
+  tasks : 
+    - name: Ensure destination directories exist
+      ansible.builtin.file:
+        path: "{{ item.dest }}"
+        state: directory
+        mode: '0755'
+      with_items:
+        - { dest: '/home/matrix/Documents/Arc-Deployment/Authentication.API' }
+        - { dest: '/home/matrix/Documents/Arc-Deployment/Configuration.API' }
+        - { dest: '/home/matrix/Documents/Arc-Deployment/VPM.API' }
+        - { dest: '/home/matrix/Documents/Arc-Deployment/Arc.Client' }
+        - { dest: '/home/matrix/Documents/Arc-Deployment/GStreamer' }
+        - { dest: '/home/matrix/Documents/Arc-Deployment/Config'}
+        - { dest: '/home/matrix/Documents/Arc-Deployment/Prerequisites'}
+
+    - name: Copy directories to target
+      ansible.builtin.copy:
+        src: "{{ item.src }}"
+        dest: "{{ item.dest }}"
+        owner: "{{ item.owner | default('root') }}"
+        group: "{{ item.group | default('root') }}"
+        mode: 0755
+      with_items:
+        - { src: '/home/sharanphadke/Documents/POCs/arc/Authentication.API/publish', dest: '/home/matrix/Documents/Arc-Deployment/Authentication.API/' }
+        - { src: '/home/sharanphadke/Documents/POCs/arc/Configuration.API/publish', dest: '/home/matrix/Documents/Arc-Deployment/Configuration.API/' }
+        - { src: '/home/sharanphadke/Documents/POCs/arc/VPM/publish', dest: '/home/matrix/Documents/Arc-Deployment/VPM/' }
+        - { src: '/home/sharanphadke/Documents/POCs/arc/ArcClient/dist/arc-client/browser', dest: '/home/matrix/Documents/Arc-Deployment/Arc.Client'}
+        - { src: '/home/sharanphadke/Documents/POCs/arc/VPM/GStreamer/src/lib/libstreaming.so', dest: '/home/matrix/Documents/Arc-Deployment/GStreamer/libstreaming.so'}
+        - { src: '/home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Config', dest: '/home/matrix/Documents/Arc-Deployment/' }
+        - { src: '/home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Prerequistes/mediamtx', dest: '/home/matrix/Documents/Arc-Deployment/Prerequisites'}

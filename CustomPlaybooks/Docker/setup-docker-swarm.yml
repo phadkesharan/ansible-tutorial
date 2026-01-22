@@ -1,0 +1,36 @@
+---
+- name: Initialize Docker Swarm on manager node
+  hosts: master_nodes
+  tasks:
+    - name: Install Docker Python module
+      pip:
+        name: docker
+        state: present
+
+    - name: Initialize Docker Swarm
+      community.docker.docker_swarm:
+        state: present
+      register: swarm_info
+
+    - name: Get the manager join-token
+      command: docker swarm join-token -q manager
+      register: manager_token
+
+    - name: Get the worker join-token
+      command: docker swarm join-token -q worker
+      register: worker_token
+
+- name: Add workers to the swarm
+  hosts: worker_nodes
+  tasks:
+    - name: Install Docker Python module
+      pip:
+        name: docker
+        state: present
+
+    - name: Join the swarm as a worker
+      community.docker.docker_swarm:
+        state: join
+        advertise_addr: "{{ ansible_host }}"
+        join_token: "{{ hostvars['localhost']['worker_token']['stdout'] }}"
+        remote_addrs: [ "{{ hostvars['localhost']['ansible_default_ipv4']['address'] }}:2377" ]

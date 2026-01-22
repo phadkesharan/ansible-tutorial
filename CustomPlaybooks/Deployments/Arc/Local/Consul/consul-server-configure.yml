@@ -1,0 +1,20 @@
+---
+- name : Configure Consul DNS Server
+  hosts: dns_servers
+  become: true
+
+  tasks: 
+    - name: Create folder if it doesn't exist
+      file:
+        path: /Users/jumanajambughoda/Documents/Sharan/ArcDNS
+        state: directory
+        mode: '0755'
+
+    - name: Copy consul-server.json file to the destination
+      copy:
+        src: /home/sharanphadke/Documents/Tools/Ansible/CustomPlaybooks/Deployments/Arc/Local/Consul/config/server-config.json
+        dest: /Users/jumanajambughoda/Documents/Sharan/ArcDNS/server-config.json
+        mode: '0644'
+
+    - name: Start Consul DNS Server
+      shell: "/opt/homebrew/bin/consul agent -dev -config-file=/Users/jumanajambughoda/Documents/Sharan/ArcDNS/server-config.json &"

@@ -1,0 +1,87 @@
+---
+- name : Register Services to Consul DNS
+  hosts: dns_servers
+  become: true
+
+  vars:
+    domain_name : "custom.local"
+
+  tasks: 
+    - name: Install python-consul
+      pip:
+        name: python-consul
+        state: present
+
+    - name: Register external services
+      community.general.consul:
+        service_name: docker-registry
+        service_port: 5000
+        service_address: 192.168.27.79
+        host: 192.168.27.242
+
+# Node : localhost
+
+    - name: Register database service
+      community.general.consul:
+        service_name: postgres
+        service_port: 5432
+        service_address: 192.168.27.79
+        host: 192.168.27.242
+
+    - name: Register keycloack service
+      community.general.consul:
+        service_name: keycloak
+        service_port: 8080
+        service_address: 192.168.27.79
+        host: 192.168.27.242
+
+    - name: Register mediamtx service
+      community.general.consul:
+        service_name: mediamtx
+        service_port: 8888
+        service_address: 192.168.27.79
+        host: 192.168.27.242
+
+    - name: Register Dotnet VPM service
+      community.general.consul:
+        service_name: vpm
+        service_port: 5075
+        service_address: 192.168.27.79
+        host: 192.168.27.242
+
+# Node : node1
+
+    - name: Register nginx web client service
+      community.general.consul:
+        service_name: matrix
+        service_port: 80
+        service_address: 172.16.0.73
+        host: 192.168.27.242
+
+    - name: Register Dotnet Auth service
+      community.general.consul:
+        service_name: Authentication
+        service_port: 5174
+        service_address: 172.16.0.73
+        host: 192.168.27.242
+
+    - name: Register Dotnet Configuration1 service
+      community.general.consul:
+        service_name: Configuration1
+        service_port: 5011
+        service_address: 172.16.0.73
+        host: 192.168.27.242
+
+    - name: Register Dotnet Configuration2 service
+      community.general.consul:
+        service_name: Configuration2
+        service_port: 5012
+        service_address: 172.16.0.73
+        host: 192.168.27.242
+
+    - name: Register nginx gateway service
+      community.general.consul:
+        service_name: gateway
+        service_port: 5039
+        service_address: 172.16.0.73
+        host: 192.168.27.242

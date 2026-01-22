@@ -1,0 +1,25 @@
+---
+- name: Install Ansible on MacOS M1 systems
+  hosts: dns_servers
+  become: false
+  gather_facts: true
+
+  tasks:
+    - name: Tap HashiCorp repository
+      homebrew_tap:
+        name: hashicorp/tap
+        state: present
+
+    - name: Install Consul from HashiCorp tap
+      homebrew:
+        name: hashicorp/tap/consul
+        state: present
+
+    - name: Run verification command
+      command: "/opt/homebrew/bin/consul --version"
+      register: command_output
+
+    - name: Ensure consul is installed
+      debug:
+        msg: "Consul found"
+      failed_when: "'Consul' not in command_output.stdout"

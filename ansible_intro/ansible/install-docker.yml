@@ -1,0 +1,9 @@
+---
+- name: Install Docker on Ubuntu
+  hosts: all
+  become: yes
+  vars:
+    docker_users:
+      - "{{ ansible_user }}"
+  roles:
+    - geerlingguy.docker

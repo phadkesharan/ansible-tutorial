@@ -1,0 +1,21 @@
+---
+- name : Configure Nginx to run microservices
+  hosts: node1
+  become: true
+  tasks :         
+    - name: Ensure Nginx service is running and enabled
+      ansible.builtin.systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy nginx config to target
+      shell: cp /home/matrix/Documents/Arc-Deployment/Config/nginx-conf.conf /etc/nginx/conf.d/nginx-conf.conf
+
+    - name: Copy web client build
+      shell: cp -r /home/matrix/Documents/Arc-Deployment/Arc.Client/browser /etc/nginx/
+
+    - name: Restart Nginx Service
+      ansible.builtin.systemd:
+        name: nginx
+        state: restarted

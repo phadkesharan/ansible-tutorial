@@ -1,0 +1,24 @@
+---
+- name : Configure Supervisor to run microservices on node1
+  hosts: node1
+  become: true
+  tasks : 
+    - name: Ensure Supervisor service is running and enabled
+      ansible.builtin.systemd:
+        name: supervisor
+        state: started
+        enabled: yes
+
+    - name: Copy directories to target
+      shell: cp /home/matrix/Documents/Arc-Deployment/Config/supervisor-node1.conf /etc/supervisor/conf.d/supervisor-conf.conf
+
+    - name: Manage the state of program to be in started state
+      community.general.supervisorctl:
+        state: present
+        name:  "Arc_Services:"
+
+    - name: Restart Supervisord Service
+      ansible.builtin.systemd:
+        name: supervisor
+        state: restarted
+        

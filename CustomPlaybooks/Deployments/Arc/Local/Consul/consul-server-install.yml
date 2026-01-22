@@ -1,0 +1,52 @@
+---
+- name: Install Ansible on Ubuntu systems
+  hosts: worker_nodes
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Disable SSL verification for APT
+      lineinfile:
+        path: /etc/apt/apt.conf.d/99verify-peer
+        line: 'Acquire::https::Verify-Peer "false";'
+        create: yes
+        state: present
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600  # Consider cache valid for 1 hour
+
+    - name: Download HashiCorp GPG key
+      get_url:
+        url: https://apt.releases.hashicorp.com/gpg
+        dest: /tmp/hashicorp.asc
+        mode: '0644'
+
+    - name: Import HashiCorp GPG key
+      ansible.builtin.shell: |
+        gpg --dearmor < /tmp/hashicorp.asc > /usr/share/keyrings/hashicorp-archive-keyring.gpg
+      args:
+        creates: /usr/share/keyrings/hashicorp-archive-keyring.gpg
+
+    - name: Add HashiCorp repository
+      ansible.builtin.apt_repository:
+        repo: "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com {{ ansible_distribution_release }} main"
+        state: present
+        filename: hashicorp
+        update_cache: yes
+
+    - name: Install Consul package
+      apt:
+        name: consul
+        state: present
+        update_cache: yes
+
+    - name: Run verification command
+      shell: "consul --version"
+      register: command_output
+
+    - name: Ensure consul is installed
+      debug:
+        msg: "Domain found"
+      failed_when: "'consul' in command_output.stdout"
